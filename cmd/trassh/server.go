@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"net"
 	"os"
+	"os/signal"
+	"syscall"
 )
 
 var (
@@ -40,8 +42,23 @@ func NewServer(port string) *Server {
 }
 
 func (s *Server) Stop() {
-	logInfoln("stopping tcp server")
-	s.quitCh <- true
+	if s.listener != nil {
+		logInfoln("stopping tcp server")
+		s.quitCh <- true
+		s.listener = nil
+	} else {
+		logError("tried to stop tcp server while the listener is nil")
+	}
+}
+
+func (s *Server) ShutDownWithSignals() {
+	quit := make(chan os.Signal, 1)
+	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
+
+	sig := <-quit
+	logInfoln("shutting down server by user [SIGNAL]: %s", sig.String())
+	s.Stop()
+	os.Exit(0)
 }
 
 func (s *Server) Poll() {

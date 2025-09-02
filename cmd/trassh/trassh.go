@@ -5,5 +5,6 @@ type Trassh struct {
 }
 
 func (t *Trassh) Start() error {
+	// t.srv.Stop()
 	return nil
 }

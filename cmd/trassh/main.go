@@ -1,5 +1,7 @@
 package main
 
+// todo intercept interrupt signals
+
 func main() {
 	srv := NewServer(":3001")
 	go func() {
@@ -10,6 +12,7 @@ func main() {
 			}
 		}
 	}()
+	go srv.ShutDownWithSignals()
 	crashIfErr(srv.Start())
 	// fmt.Println(sr);
 }
