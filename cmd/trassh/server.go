@@ -12,6 +12,10 @@ var (
 	ErrServerIsClosed = fmt.Errorf("server is closed")
 )
 
+const (
+	SERVER_PROTOCOL_VERSION_EXCHANGE = "SSH-2.0-SSHServer"
+)
+
 type Message struct {
 	from    string
 	payload []byte
@@ -24,8 +28,9 @@ type Server struct {
 	listenAddr string
 	listener   net.Listener
 	// quitCh     chan struct{} // <- this makes the channel to no memory (idk what he actually means by this)
-	quitCh chan bool // <- this makes the channel to no memory (idk what he actually means by this)
-	msgCh  chan Message
+	quitCh  chan bool // <- this makes the channel to no memory (idk what he actually means by this)
+	msgCh   chan Message
+	clients map[string]Client
 }
 
 func NewServer(port string) *Server {
@@ -37,8 +42,23 @@ func NewServer(port string) *Server {
 		config:     nil,
 		quitCh:     make(chan bool),
 		// TODO: diff between buffered and unbuffered channels please
-		msgCh: make(chan Message, 16),
+		msgCh:   make(chan Message, 16),
+		clients: make(map[string]Client),
 	}
+}
+
+func (s *Server) logMessages() {
+	for msg := range s.msgCh {
+		log([]string{"#6527F5", msg.from}, "%s", string(msg.payload))
+	}
+}
+
+func (s *Server) InitClient(conn net.Conn) {
+	s.clients[conn.RemoteAddr().String()] = Client{
+		ProtocolVersionExchange: "",
+		Conn:                    conn,
+	}
+	conn.Write([]byte(SERVER_PROTOCOL_VERSION_EXCHANGE))
 }
 
 func (s *Server) Stop() {
@@ -92,6 +112,7 @@ func (s *Server) acceptLoop() error {
 			continue
 		}
 		logInfo("new connection: %s\n", conn.RemoteAddr())
+		s.InitClient(conn)
 		go s.readLoop(conn)
 	}
 }

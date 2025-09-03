@@ -9,11 +9,12 @@ import (
 )
 
 var (
-	INFO    = []string{"#fa9ebc", "INFO :"}
-	WARNING = []string{"#C7B965", "WARN :"}
-	ERROR   = []string{"#911746", "ERROR:"}
-	PANIK   = []string{"#751439", "PANIK:"}
-	CRASH   = []string{"#B57931", "CRASH:"}
+	INFO    = []string{"#fa9ebc", "INFO  :"}
+	WARNING = []string{"#C7B965", "WARN  :"}
+	ERROR   = []string{"#911746", "ERROR :"}
+	PANIK   = []string{"#751439", "PANIK :"}
+	CRASH   = []string{"#B57931", "CRASH :"}
+	HANDLE  = []string{"#ED95A4", "HANDLE:"}
 )
 
 func log(logType []string, format string, a ...any) {
@@ -54,7 +55,7 @@ func logError(format string, a ...any) {
 }
 
 func logErr(err error) {
-	logln(ERROR, err.Error())
+	logln(ERROR, "%s", err.Error())
 }
 
 func panik(format string, a ...any) {
