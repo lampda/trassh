@@ -12,3 +12,9 @@ func handle(format string, a ...any) {
 	logln(HANDLE, format, a...)
 	os.Exit(1)
 }
+
+func toHandleError(err error) {
+	log(WARNING, "consider removing this intentional crash/panik")
+	logln(PANIK, "%s", err.Error())
+	os.Exit(1)
+}

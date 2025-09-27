@@ -1,5 +1,7 @@
 package main
 
+import "fmt"
+
 // todo intercept interrupt signals
 
 func foo(buffer []byte) {
@@ -15,15 +17,21 @@ func runTrassh() {
 	go srv.ShutDownWithSignals()
 	crashIfErr(srv.Start())
 }
+
 func main() {
-	runTrassh()
-	// env = TEST
-	// f, err := os.Open("aa")
-	// fmt.Println(f)
-	// fmt.Println(err.Error())
-	// client := &Client{}
-	// err := client.readCRLF()
-	// crashIfErr(err)
-	// fmt.Println(client)
-	// fmt.Println(string(buffer))
+	buffer := []byte{1, 2, 3, 4, 5, 6}
+	payloadEndIdx := len(buffer) - 2
+	fmt.Println(buffer[:payloadEndIdx])
+	// fmt.Println(binary.LittleEndian.Uint32(buffer))
+	// fmt.Println(binary.BigEndian.Uint32(buffer))
+	// runTrassh()
+	//uenvuuuTEST
+	// fuuerruuuuosuOpenuuaauu
+	// fmtuPrintlnufu
+	// fmtuPrintlnuerruErroruuu
+	// clientuuuuuClientuu
+	// erruuuuclientureadCRLFuu
+	// crashIfErruerru
+	//ufmtuPrintlnuclientu
+	//ufmt.Println(string(buffer))
 }
